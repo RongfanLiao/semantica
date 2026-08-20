@@ -31,12 +31,16 @@ def get_graph() -> Any:
         _graph = ContextGraph(advanced_analytics=True)
 
         kg_path = os.environ.get("SEMANTICA_KG_PATH", "").strip()
-        if kg_path and os.path.exists(kg_path):
-            try:
-                _graph.load(kg_path)
-                log.info("Graph loaded from %s", kg_path)
-            except Exception as exc:
-                log.warning("Could not load graph from %s: %s", kg_path, exc)
+        if kg_path:
+            if not os.path.exists(kg_path):
+                # Silently serving an empty graph looks identical to serving a
+                # real one until an answer is wrong, so fail loudly instead.
+                raise FileNotFoundError(
+                    f"SEMANTICA_KG_PATH points at a file that does not exist: {kg_path}"
+                )
+            # ContextGraph exposes load_from_file(); there is no load().
+            _graph.load_from_file(kg_path)
+            log.info("Graph loaded from %s", kg_path)
 
     return _graph
 

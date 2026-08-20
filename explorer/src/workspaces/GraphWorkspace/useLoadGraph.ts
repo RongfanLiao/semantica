@@ -256,7 +256,7 @@ function resolveEdgeVariantMetadata(
   isBidirectional: boolean,
 ): Pick<
   EdgeAttributes,
-  "edgeVariant" | "arrowVisibilityPolicy" | "relationshipStrength" | "isParallelPair" | "parallelIndex" | "parallelCount"
+  "edgeVariant" | "arrowVisibilityPolicy" | "relationshipStrength"
 > {
   const relationshipStrength = clamp(
     0.12,
@@ -271,13 +271,15 @@ function resolveEdgeVariantMetadata(
     edgeVariant = "directional";
   }
 
+  // Deliberately does NOT return isParallelPair / parallelIndex / parallelCount.
+  // The caller computes those per node pair and spreads this result *after*
+  // them, so returning hardcoded 0/1/false here silently overwrote the real
+  // values — leaving parallelCount permanently 1, so same-direction parallel
+  // edges never became "parallelCurve" and stacked on one straight line.
   return {
     edgeVariant,
     arrowVisibilityPolicy: edgeVariant === "line" ? "hidden" : "contextual",
     relationshipStrength,
-    isParallelPair: false,
-    parallelIndex: 0,
-    parallelCount: 1,
   };
 }
 

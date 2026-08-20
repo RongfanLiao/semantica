@@ -1,4 +1,4 @@
-import EdgeCurveProgram, { EdgeCurvedArrowProgram } from "@sigma/edge-curve";
+import EdgeCurveProgram, { EdgeCurvedArrowProgram, createDrawCurvedEdgeLabel } from "@sigma/edge-curve";
 import { NodeProgram, type ProgramInfo } from "sigma/rendering";
 import { DEFAULT_EDGE_PROGRAM_CLASSES, DEFAULT_NODE_PROGRAM_CLASSES } from "sigma/settings";
 import type { NodeDisplayData, RenderParams } from "sigma/types";
@@ -419,3 +419,24 @@ export const SEMANTICA_EDGE_PROGRAM_CLASSES = {
   curve: EdgeCurveProgram,
   curvedArrow: EdgeCurvedArrowProgram,
 };
+
+/**
+ * Draw edge labels along the edge's actual curve.
+ *
+ * Sigma's built-in `drawStraightEdgeLabel` always places the label at the
+ * midpoint of the straight chord between source and target, ignoring
+ * curvature. Parallel and bidirectional edges are already bowed apart by
+ * `resolveEdgeCurvature`, but their labels all collapsed onto that one shared
+ * midpoint and rendered on top of each other.
+ *
+ * `curvatureAttribute` matches the `curvature` value the scene state already
+ * writes onto every edge, and a `defaultCurvature` of 0 keeps genuinely
+ * straight edges labelled exactly as before.
+ */
+export const drawSemanticaEdgeLabel = createDrawCurvedEdgeLabel({
+  curvatureAttribute: "curvature",
+  defaultCurvature: 0,
+  // Label placement only; the arrowheads stay the edge programs' business.
+  arrowHead: null,
+  keepLabelUpright: true,
+});

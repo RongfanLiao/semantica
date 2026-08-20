@@ -119,6 +119,13 @@ parse-docling = ["docling>=2.107.0"]
 # ---- SHACL Validation ----
 shacl = ["pyshacl>=0.25.0"]
 
+# ---- MCP Server ----
+# The stdio server hand-rolls JSON-RPC over the standard library, so it needs
+# nothing beyond the core dependencies. The extra exists because mcp/README.md
+# documents `pip install -e ".[mcp]"`, which failed with "invalid extra" while
+# no such extra was declared.
+mcp = []
+
 # ---- Database Connectors ----
 db-snowflake = ["snowflake-connector-python>=4.6.0", "cryptography>=49.0.0"]
 db-databricks = ["databricks-sdk>=0.60.0", "databricks-sql-connector>=4.0.0"]

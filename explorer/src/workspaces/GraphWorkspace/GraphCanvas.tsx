@@ -48,6 +48,7 @@ import {
 import {
   SEMANTICA_EDGE_PROGRAM_CLASSES,
   SEMANTICA_NODE_PROGRAM_CLASSES,
+  drawSemanticaEdgeLabel,
   drawSemanticaNodeHover,
   drawSemanticaNodeLabel,
 } from "./sigmaNativeRendering";
@@ -177,6 +178,10 @@ const SIGMA_SETTINGS = {
   edgeProgramClasses: SEMANTICA_EDGE_PROGRAM_CLASSES,
   defaultDrawNodeLabel: drawSemanticaNodeLabel,
   defaultDrawNodeHover: drawSemanticaNodeHover,
+  // Without this, sigma labels every edge at the straight source-target
+  // midpoint, so parallel and bidirectional edges — already bowed apart by
+  // resolveEdgeCurvature — stacked all their labels on one point.
+  defaultDrawEdgeLabel: drawSemanticaEdgeLabel,
 };
 
 const DEBUG_GRAPH_RUNTIME = import.meta.env.DEV;
